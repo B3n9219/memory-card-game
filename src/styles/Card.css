@@ -1,0 +1,36 @@
+.card {
+    width: var(---card-length);
+    height: var(---card-length);
+    position: relative;
+    border: 2px solid black;
+    border-radius: 40px;
+    transition: box-shadow 0.5s, transform 0.5s;
+}
+
+.card .image-container {
+    padding: 1rem;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+}
+
+.card p {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    position: absolute;
+    bottom: 1rem;
+    width: 100%
+}
+
+.card:hover {
+    transform: translateY(-20px);
+    box-shadow: 0 10px 20px black;
+}
+
+.card:active {
+    border: 1px solid red
+}

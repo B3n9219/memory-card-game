@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import {useState, useEffect, use} from 'react'
 import fetchApiData from "./api/simpsons.js";
 
 import Card from "./components/Card.jsx"
@@ -26,16 +26,34 @@ function App() {
   const [characters, setCharacters] = useState([])
   useEffect(() => {
     async function loadData() {
-      setCharacters(await fetchApiData())
+      const data = await fetchApiData()
+      setCharacters(data.slice(0, 12))
     }
     loadData()
   }, [])
   const randomisedCharacters = randomiseArray(characters)
+
+  const [bestScore, setBestScore] = useState(0)
+  const [score, setScore] = useState(0)
+  const [clickedCards, setClickedCards] = useState([])
+
+  function cardChosen(id) {
+    if (clickedCards.includes(id)) {
+      setBestScore(score)
+      setScore(0)
+      setClickedCards([])
+    } else {
+      setClickedCards([...clickedCards, id])
+      setScore(score + 1)
+    }
+  }
+
   return (
       <>
-        <Scoreboard/>
+        <Scoreboard score={score} bestScore={bestScore}/>
         <div className="cards">
-          {randomisedCharacters.map(char => <Card key={char.id} id={char.id} name={char.name} imageUrl={char.imageUrl}/>)}
+          {randomisedCharacters.map(char => <Card key={char.id} id={char.id} name={char.name} imageUrl={char.imageUrl}
+                                            cardChosen={(id) => cardChosen(id)}/>)}
         </div>
       </>
         )
