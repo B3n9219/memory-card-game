@@ -1,4 +1,6 @@
 import "/src/styles/Card.css"
+import {useState} from 'react'
+
 
 export default function Card({id, name, imageUrl, cardChosen}) {
     return (

@@ -2,18 +2,29 @@
     box-sizing: border-box;
 }
 
+body {
+    display: block;
+    background-image: url("assets/simpsons-background.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 2rem 5rem;
+}
+
 :root {
     color: black;
-    ---card-length: 350px;
+    ---card-length: 250px;
+}
+
+#root {
+    width: 100%
 }
 
 .cards {
-    /*display: flex;*/
-    /*flex-wrap: wrap;*/
-    /*gap: 2rem;*/
-    /*justify-content: space-evenly;*/
-    width: 100vw;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(var(---card-length), 1fr));
     gap: 2rem;
+    justify-content: center;
 }
+
+
+

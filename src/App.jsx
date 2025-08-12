@@ -1,10 +1,10 @@
-import {useState, useEffect, use} from 'react'
+import {useState, useEffect} from 'react'
 import fetchApiData from "./api/simpsons.js";
 
 import Card from "./components/Card.jsx"
 import Scoreboard from "./components/Scoreboard.jsx"
 
-
+import simpsonsLogo from './assets/simpsons-logo.png'
 import './App.css'
 
 function randomiseArray(array) {
@@ -39,6 +39,7 @@ function App() {
 
   function cardChosen(id) {
     if (clickedCards.includes(id)) {
+      alert("YOU LOSE!")
       setBestScore(score)
       setScore(0)
       setClickedCards([])
